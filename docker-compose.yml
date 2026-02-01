@@ -6,13 +6,22 @@ services:
     container_name: nestjs-database-connection-postgres-db
     restart: always
     environment:
-      POSTGRES_USER: boghdady
+      POSTGRES_USER: mahmoud
       POSTGRES_PASSWORD: pass123
       POSTGRES_DB: nestjs-db
     volumes:
       - nestjs_postgres_db:/data/postgres
     ports:
       - 5432:5432
+
+  mongodb:
+    image: mongo:8.0
+    container_name: nestjs-database-connection-mongodb
+    restart: always
+    ports:
+      - 27017:27017
+    volumes:
+      - mongo_data:/data/db
 
   adminer:
     image: adminer
@@ -23,3 +32,4 @@ services:
 
 volumes:
   nestjs_postgres_db:
+  mongo_data:
